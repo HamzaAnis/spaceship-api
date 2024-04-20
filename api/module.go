@@ -2,9 +2,13 @@ package api
 
 import (
 	"context"
+	"os"
 
+	"github.com/HamzaAnis/platform/pkg/jwt"
+	"github.com/HamzaAnis/spaceship-api/db"
 	pb "github.com/HamzaAnis/spaceship-api/gen/spaceship"
 	"github.com/HamzaAnis/spaceship-api/pkg/logger"
+	"github.com/HamzaAnis/spaceship-api/pkg/mysql"
 )
 
 var (
@@ -18,10 +22,15 @@ type SpaceShipAPI interface {
 }
 
 type spaceShipAPIImpl struct {
+	db  db.SpaceShipDB
+	jwt jwt.JWT
 }
 
 func NewSpaceshipAPI() SpaceShipAPI {
-	return &spaceShipAPIImpl{}
+	return &spaceShipAPIImpl{
+		db:  db.NewSpaceShipDB(mysql.NewMySQL().GetDB()),
+		jwt: jwt.NewJWT(os.Getenv("JWT_SECRET")),
+	}
 }
 
 // Assert that *spaceShipAPIImpl satisfies the SpaceShipAPI interface
