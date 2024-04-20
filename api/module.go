@@ -7,6 +7,7 @@ import (
 	"github.com/HamzaAnis/platform/pkg/jwt"
 	"github.com/HamzaAnis/spaceship-api/db"
 	pb "github.com/HamzaAnis/spaceship-api/gen/spaceship"
+	"github.com/HamzaAnis/spaceship-api/models"
 	"github.com/HamzaAnis/spaceship-api/pkg/logger"
 	"github.com/HamzaAnis/spaceship-api/pkg/mysql"
 )
@@ -17,7 +18,7 @@ var (
 
 type SpaceShipAPI interface {
 	Login(ctx context.Context, userID int64) (*string, error)
-	GetSpaceship(context.Context) (*pb.Spaceship, error)
+	GetSpaceship(ctx context.Context, spaceShipID int64) (*models.Spaceship, error)
 	ListSpaceShips(context.Context, *pb.ListSpaceshipsRequest) ([]*pb.Spaceship, error)
 }
 
