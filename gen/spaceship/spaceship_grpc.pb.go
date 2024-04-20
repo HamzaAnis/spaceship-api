@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
+	SpaceshipService_Login_FullMethodName          = "/spaceship.SpaceshipService/Login"
 	SpaceshipService_ListSpaceships_FullMethodName = "/spaceship.SpaceshipService/ListSpaceships"
 	SpaceshipService_GetSpaceship_FullMethodName   = "/spaceship.SpaceshipService/GetSpaceship"
 )
@@ -27,6 +28,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SpaceshipServiceClient interface {
+	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginReply, error)
 	ListSpaceships(ctx context.Context, in *ListSpaceshipsRequest, opts ...grpc.CallOption) (*ListSpaceshipsResponse, error)
 	GetSpaceship(ctx context.Context, in *GetSpaceshipRequest, opts ...grpc.CallOption) (*Spaceship, error)
 }
@@ -37,6 +39,15 @@ type spaceshipServiceClient struct {
 
 func NewSpaceshipServiceClient(cc grpc.ClientConnInterface) SpaceshipServiceClient {
 	return &spaceshipServiceClient{cc}
+}
+
+func (c *spaceshipServiceClient) Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginReply, error) {
+	out := new(LoginReply)
+	err := c.cc.Invoke(ctx, SpaceshipService_Login_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *spaceshipServiceClient) ListSpaceships(ctx context.Context, in *ListSpaceshipsRequest, opts ...grpc.CallOption) (*ListSpaceshipsResponse, error) {
@@ -61,6 +72,7 @@ func (c *spaceshipServiceClient) GetSpaceship(ctx context.Context, in *GetSpaces
 // All implementations must embed UnimplementedSpaceshipServiceServer
 // for forward compatibility
 type SpaceshipServiceServer interface {
+	Login(context.Context, *LoginRequest) (*LoginReply, error)
 	ListSpaceships(context.Context, *ListSpaceshipsRequest) (*ListSpaceshipsResponse, error)
 	GetSpaceship(context.Context, *GetSpaceshipRequest) (*Spaceship, error)
 	mustEmbedUnimplementedSpaceshipServiceServer()
@@ -70,6 +82,9 @@ type SpaceshipServiceServer interface {
 type UnimplementedSpaceshipServiceServer struct {
 }
 
+func (UnimplementedSpaceshipServiceServer) Login(context.Context, *LoginRequest) (*LoginReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Login not implemented")
+}
 func (UnimplementedSpaceshipServiceServer) ListSpaceships(context.Context, *ListSpaceshipsRequest) (*ListSpaceshipsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListSpaceships not implemented")
 }
@@ -87,6 +102,24 @@ type UnsafeSpaceshipServiceServer interface {
 
 func RegisterSpaceshipServiceServer(s grpc.ServiceRegistrar, srv SpaceshipServiceServer) {
 	s.RegisterService(&SpaceshipService_ServiceDesc, srv)
+}
+
+func _SpaceshipService_Login_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LoginRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SpaceshipServiceServer).Login(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SpaceshipService_Login_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SpaceshipServiceServer).Login(ctx, req.(*LoginRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SpaceshipService_ListSpaceships_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -132,6 +165,10 @@ var SpaceshipService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "spaceship.SpaceshipService",
 	HandlerType: (*SpaceshipServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "Login",
+			Handler:    _SpaceshipService_Login_Handler,
+		},
 		{
 			MethodName: "ListSpaceships",
 			Handler:    _SpaceshipService_ListSpaceships_Handler,

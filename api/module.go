@@ -12,6 +12,7 @@ var (
 )
 
 type SpaceShipAPI interface {
+	Login(ctx context.Context, userID int64) (*string, error)
 	GetSpaceship(context.Context) (*pb.Spaceship, error)
 	ListSpaceShips(context.Context, *pb.ListSpaceshipsRequest) ([]*pb.Spaceship, error)
 }

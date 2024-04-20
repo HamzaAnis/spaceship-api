@@ -8,6 +8,12 @@ option go_package = "/spaceship";
 import "google/api/annotations.proto";
 
 service SpaceshipService {
+  rpc Login (LoginRequest) returns (LoginReply) {
+    option (google.api.http) = {
+      post: "/login"
+      body: "*"
+    };
+  }
   rpc ListSpaceships(ListSpaceshipsRequest) returns (ListSpaceshipsResponse){
     option (google.api.http) = {
       post: "/spaceship"
@@ -19,6 +25,14 @@ service SpaceshipService {
       get: "/spaceship/{id}"
     };
   }
+}
+
+message LoginRequest {
+  int64 userID = 1;
+}
+
+message LoginReply {
+  string token = 1;
 }
 
 message ListSpaceshipsRequest {
