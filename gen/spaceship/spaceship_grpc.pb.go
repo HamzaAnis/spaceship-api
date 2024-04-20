@@ -19,9 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	SpaceshipService_Login_FullMethodName          = "/spaceship.SpaceshipService/Login"
-	SpaceshipService_ListSpaceships_FullMethodName = "/spaceship.SpaceshipService/ListSpaceships"
-	SpaceshipService_GetSpaceship_FullMethodName   = "/spaceship.SpaceshipService/GetSpaceship"
+	SpaceshipService_Login_FullMethodName           = "/spaceship.SpaceshipService/Login"
+	SpaceshipService_ListSpaceships_FullMethodName  = "/spaceship.SpaceshipService/ListSpaceships"
+	SpaceshipService_GetSpaceship_FullMethodName    = "/spaceship.SpaceshipService/GetSpaceship"
+	SpaceshipService_CreateSpaceship_FullMethodName = "/spaceship.SpaceshipService/CreateSpaceship"
 )
 
 // SpaceshipServiceClient is the client API for SpaceshipService service.
@@ -31,6 +32,7 @@ type SpaceshipServiceClient interface {
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginReply, error)
 	ListSpaceships(ctx context.Context, in *ListSpaceshipsRequest, opts ...grpc.CallOption) (*ListSpaceshipsResponse, error)
 	GetSpaceship(ctx context.Context, in *GetSpaceshipRequest, opts ...grpc.CallOption) (*Spaceship, error)
+	CreateSpaceship(ctx context.Context, in *CreateSpaceshipRequest, opts ...grpc.CallOption) (*CreateSpaceshipResponse, error)
 }
 
 type spaceshipServiceClient struct {
@@ -68,6 +70,15 @@ func (c *spaceshipServiceClient) GetSpaceship(ctx context.Context, in *GetSpaces
 	return out, nil
 }
 
+func (c *spaceshipServiceClient) CreateSpaceship(ctx context.Context, in *CreateSpaceshipRequest, opts ...grpc.CallOption) (*CreateSpaceshipResponse, error) {
+	out := new(CreateSpaceshipResponse)
+	err := c.cc.Invoke(ctx, SpaceshipService_CreateSpaceship_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SpaceshipServiceServer is the server API for SpaceshipService service.
 // All implementations must embed UnimplementedSpaceshipServiceServer
 // for forward compatibility
@@ -75,6 +86,7 @@ type SpaceshipServiceServer interface {
 	Login(context.Context, *LoginRequest) (*LoginReply, error)
 	ListSpaceships(context.Context, *ListSpaceshipsRequest) (*ListSpaceshipsResponse, error)
 	GetSpaceship(context.Context, *GetSpaceshipRequest) (*Spaceship, error)
+	CreateSpaceship(context.Context, *CreateSpaceshipRequest) (*CreateSpaceshipResponse, error)
 	mustEmbedUnimplementedSpaceshipServiceServer()
 }
 
@@ -90,6 +102,9 @@ func (UnimplementedSpaceshipServiceServer) ListSpaceships(context.Context, *List
 }
 func (UnimplementedSpaceshipServiceServer) GetSpaceship(context.Context, *GetSpaceshipRequest) (*Spaceship, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSpaceship not implemented")
+}
+func (UnimplementedSpaceshipServiceServer) CreateSpaceship(context.Context, *CreateSpaceshipRequest) (*CreateSpaceshipResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateSpaceship not implemented")
 }
 func (UnimplementedSpaceshipServiceServer) mustEmbedUnimplementedSpaceshipServiceServer() {}
 
@@ -158,6 +173,24 @@ func _SpaceshipService_GetSpaceship_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SpaceshipService_CreateSpaceship_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateSpaceshipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SpaceshipServiceServer).CreateSpaceship(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SpaceshipService_CreateSpaceship_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SpaceshipServiceServer).CreateSpaceship(ctx, req.(*CreateSpaceshipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SpaceshipService_ServiceDesc is the grpc.ServiceDesc for SpaceshipService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -176,6 +209,10 @@ var SpaceshipService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSpaceship",
 			Handler:    _SpaceshipService_GetSpaceship_Handler,
+		},
+		{
+			MethodName: "CreateSpaceship",
+			Handler:    _SpaceshipService_CreateSpaceship_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

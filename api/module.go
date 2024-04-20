@@ -20,6 +20,7 @@ type SpaceShipAPI interface {
 	Login(ctx context.Context, userID int64) (*string, error)
 	GetSpaceship(ctx context.Context, spaceShipID int64) (*models.Spaceship, error)
 	ListSpaceShips(context.Context, *pb.ListSpaceshipsRequest) ([]*models.Spaceship, error)
+	CreateSpaceship(ctx context.Context, in *pb.Spaceship) (bool, error)
 }
 
 type spaceShipAPIImpl struct {

@@ -16,13 +16,18 @@ service SpaceshipService {
   }
   rpc ListSpaceships(ListSpaceshipsRequest) returns (ListSpaceshipsResponse){
     option (google.api.http) = {
-      post: "/spaceship"
-      body: "*"
+      get: "/spaceship"
     };
   }
   rpc GetSpaceship(GetSpaceshipRequest) returns (Spaceship) {
     option (google.api.http) = {
       get: "/spaceship/{id}"
+    };
+  }
+  rpc CreateSpaceship(CreateSpaceshipRequest) returns (Spaceship) {
+    option (google.api.http) = {
+      post: "/spaceship"
+      body: "*"
     };
   }
 }
@@ -47,6 +52,16 @@ message ListSpaceshipsResponse {
 
 message GetSpaceshipRequest {
   int32 id = 1;
+}
+
+message CreateSpaceshipRequest {
+  string name = 1;
+  string class = 2;
+  int32 crew = 3;
+  string image = 4;
+  double value = 5;
+  string status = 6;
+  repeated Armament armament = 7;
 }
 
 message Spaceship {
