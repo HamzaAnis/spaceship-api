@@ -1,0 +1,23 @@
+version: '3'
+services:
+  db:
+    container_name: spaceship_mysql
+    image: mysql:8.0.33
+    restart: always
+    environment:
+      MYSQL_DATABASE: 'ImperialFleet'
+      MYSQL_ROOT_PASSWORD: 'm1WdmVkb3pZ3rbDAzF'
+    ports:
+      - "3306:3306"
+    expose:
+      - '3306'
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./initdb/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - network-spaceship
+
+networks:
+  network-spaceship:
+volumes:
+  db_data:
