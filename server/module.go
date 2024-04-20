@@ -1,6 +1,7 @@
 package server
 
 import (
+	"github.com/HamzaAnis/spaceship-api/api"
 	pb "github.com/HamzaAnis/spaceship-api/gen/spaceship"
 	"github.com/HamzaAnis/spaceship-api/pkg/logger"
 )
@@ -11,10 +12,14 @@ var (
 
 type spaceshipServerImpl struct {
 	pb.SpaceshipServiceServer
+	api api.SpaceShipAPI
 }
 
 func NewSpaceshipServer() pb.SpaceshipServiceServer {
-	return &spaceshipServerImpl{}
+	api := api.NewSpaceshipAPI()
+	return &spaceshipServerImpl{
+		api: api,
+	}
 }
 
 // Assert that *spaceshipServerImpl satisfies the SpaceshipServiceServer interface
