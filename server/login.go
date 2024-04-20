@@ -7,9 +7,9 @@ import (
 )
 
 func (u *spaceshipServerImpl) Login(ctx context.Context, in *pb.LoginRequest) (*pb.LoginReply, error) {
-	_, err := u.api.Login(ctx, in.GetUserID())
+	token, err := u.api.Login(ctx, in.GetUserID())
 	if err != nil {
 		return nil, err
 	}
-	return &pb.LoginReply{}, nil
+	return &pb.LoginReply{Token: *token}, nil
 }

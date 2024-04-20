@@ -10,7 +10,7 @@ import (
 
 func (d *spaceShipDBImpl) GetUser(ctx context.Context, userID int64) (*models.User, error) {
 	var user models.User
-	if err := d.db.Get(&user, `SELECT user_id, username from users where user_id = $1`, userID); err != nil {
+	if err := d.db.Get(&user, `SELECT id, username from Users where id = ?`, userID); err != nil {
 		if err != sql.ErrNoRows {
 			log.Error(err)
 			return nil, errors.New("user does not exist")

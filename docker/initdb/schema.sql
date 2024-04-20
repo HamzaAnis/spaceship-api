@@ -44,3 +44,25 @@ CREATE TABLE UserSpaceships (
 );
 
 INSERT INTO Users (username, password) VALUES ('hamza', '$2y$10$8mqYbPkQKq8oCDvpKgbtdOvRwcy8G5CO4/S0Nid0AzcQ84tP5gTzW');
+
+INSERT INTO Spaceships (name, class, crew, image, value, status) VALUES ("Star Destroyer", "Destroyer", 5000, "star_destroyer.png", 10000000.00, "Active");
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (1, "Laser Cannons", 60);
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (1, "Proton Torpedoes", 20);
+
+INSERT INTO Spaceships (name, class, crew, image, value, status) VALUES ("TIE Fighter", "Fighter", 1, "tie_fighter.png", 150000.00, "Active");
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (2, "Laser Cannons", 2);
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (2, "Proton Torpedoes", 0);
+
+INSERT INTO Spaceships (name, class, crew, image, value, status) VALUES ("X-Wing", "Fighter", 1, "x_wing.png", 150000.00, "In Repair");
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (3, "Laser Cannons", 4);
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (3, "Proton Torpedoes", 2);
+
+INSERT INTO Spaceships (name, class, crew, image, value, status) VALUES ("Millennium Falcon", "Freighter", 2, "millennium_falcon.png", 1000000.00, "In Use");
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (4, "Laser Cannons", 2);
+INSERT INTO Armament (spaceship_id, title, qty) VALUES (4, "Proton Torpedoes", 2);
+
+INSERT INTO UserSpaceships (user_id, spaceship_id) VALUES (1, 1);
+INSERT INTO UserSpaceships (user_id, spaceship_id) VALUES (1, 2);
+INSERT INTO UserSpaceships (user_id, spaceship_id) VALUES (1, 3);
+INSERT INTO UserSpaceships (user_id, spaceship_id) VALUES (1, 4);
+
