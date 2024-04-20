@@ -42,3 +42,5 @@ CREATE TABLE UserSpaceships (
     FOREIGN KEY (user_id) REFERENCES Users(id),
     FOREIGN KEY (spaceship_id) REFERENCES Spaceships(id)
 );
+
+INSERT INTO Users (username, password) VALUES ('hamza', '$2y$10$8mqYbPkQKq8oCDvpKgbtdOvRwcy8G5CO4/S0Nid0AzcQ84tP5gTzW');

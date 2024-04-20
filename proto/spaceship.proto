@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package spaceship;
+
+option go_package = "/spaceship";
+
+
+import "google/api/annotations.proto";
+
+service SpaceshipService {
+  rpc ListSpaceships(ListSpaceshipsRequest) returns (ListSpaceshipsResponse){
+    option (google.api.http) = {
+      post: "/spaceship"
+      body: "*"
+    };
+  }
+  rpc GetSpaceship(GetSpaceshipRequest) returns (Spaceship) {
+    option (google.api.http) = {
+      get: "/spaceship/{id}"
+    };
+  }
+}
+
+message ListSpaceshipsRequest {
+  string name = 1; // Optional: Filter by name
+  string class = 2; // Optional: Filter by class
+  string status = 3; // Optional: Filter by status
+}
+
+message ListSpaceshipsResponse {
+  repeated Spaceship spaceships = 1;
+}
+
+message GetSpaceshipRequest {
+  int32 id = 1;
+}
+
+message Spaceship {
+  int32 id = 1;
+  string name = 2;
+  string class = 3;
+  int32 crew = 4;
+  string image = 5;
+  double value = 6;
+  string status = 7;
+  repeated Armament armament = 8;
+}
+
+message Armament {
+  string title = 1;
+  int32 qty = 2;
+}
