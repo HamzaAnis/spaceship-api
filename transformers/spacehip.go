@@ -37,3 +37,12 @@ func ConvertSpaceshipToPb(spaceship *models.Spaceship) *pb.Spaceship {
 		},
 	}
 }
+
+func ConvertSpaceshipsToPb(spaceships []*models.Spaceship) []*pb.Spaceship {
+	var pbSpaceships []*pb.Spaceship
+	for _, spaceship := range spaceships {
+		pbSpaceship := ConvertSpaceshipToPb(spaceship)
+		pbSpaceships = append(pbSpaceships, pbSpaceship)
+	}
+	return pbSpaceships
+}

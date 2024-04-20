@@ -18,6 +18,7 @@ type SpaceShipDB interface {
 	GetUser(context.Context, int64) (*models.User, error)
 	GetSpaceShip(context.Context, int64) (*models.Spaceship, error)
 	GetSpaceShipArmaments(ctx context.Context, spaceShipID int64) ([]*models.Armament, error)
+	GetSpaceShips(ctx context.Context, name string, class string, status string) ([]*models.Spaceship, error)
 }
 
 type spaceShipDBImpl struct {

@@ -58,3 +58,39 @@ func (d *spaceShipDBImpl) GetSpaceShipArmaments(ctx context.Context, spaceShipID
 	}
 	return armaments, nil
 }
+
+func (d *spaceShipDBImpl) GetSpaceShips(ctx context.Context, name string, class string, status string) ([]*models.Spaceship, error) {
+	var spaceShips []*models.Spaceship
+	userID := ctx.Value("userID")
+	query := `
+		SELECT Spaceships.* 
+		FROM UserSpaceships 
+		JOIN Spaceships ON UserSpaceships.spaceship_id = Spaceships.id 
+		WHERE UserSpaceships.user_id = ? 
+		AND Spaceships.deleted_at IS NULL
+	`
+	var args []interface{}
+	args = append(args, userID)
+
+	if name != "" {
+		query += " AND Spaceships.name LIKE ?"
+		args = append(args, "%"+name+"%")
+	}
+	if class != "" {
+		query += " AND Spaceships.class LIKE ?"
+		args = append(args, "%"+class+"%")
+	}
+	if status != "" {
+		query += " AND Spaceships.status LIKE ?"
+		args = append(args, "%"+status+"%")
+	}
+
+	if err := d.db.Select(&spaceShips, query, args...); err != nil {
+		if err != sql.ErrNoRows {
+			log.Error(err)
+			return nil, errors.New("ships do not exist")
+		}
+		return nil, err
+	}
+	return spaceShips, nil
+}
